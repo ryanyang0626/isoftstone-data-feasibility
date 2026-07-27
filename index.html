@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据要素行业进入可行性研究报告 | 软通动力咨询</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  :root{--ink:#1a2332;--sub:#5a6b7f;--line:#e3e9f0;--bg:#f7f9fc;--card:#fff;--blue:#0b4da2;--blue2:#2b6fd4;--gold:#b8860b;--red:#c0392b;--green:#1e8449}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .cover{background:linear-gradient(135deg,#0a2e5e 0%,#0b4da2 60%,#2b6fd4 100%);color:#fff;padding:72px 0 56px}
+  .cover .tag{display:inline-block;border:1px solid rgba(255,255,255,.45);padding:3px 14px;border-radius:20px;font-size:12px;letter-spacing:2px;margin-bottom:22px;opacity:.9}
+  .cover h1{font-size:36px;font-weight:700;letter-spacing:1px;margin-bottom:14px}
+  .cover .sub{font-size:17px;opacity:.88;margin-bottom:34px}
+  .cover .meta{display:flex;gap:36px;font-size:13px;opacity:.75;border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+  section{padding:46px 0 10px}
+  h2{font-size:24px;color:var(--blue);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+  h2 .no{background:var(--blue);color:#fff;font-size:14px;min-width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+  .lead{color:var(--sub);font-size:14px;margin-bottom:24px;padding-left:46px}
+  h3{font-size:17px;font-weight:600;margin:26px 0 12px}
+  h3::before{content:"";display:inline-block;width:4px;height:16px;background:var(--gold);margin-right:8px;vertical-align:-2px;border-radius:2px}
+  p{margin-bottom:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 1px 3px rgba(20,40,80,.04)}
+  .chart{width:100%;height:380px}
+  .src{font-size:12px;color:#8a97a8;margin-top:10px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue2)}
+  .kpi .v{font-size:26px;font-weight:700;color:var(--blue);line-height:1.2}
+  .kpi .l{font-size:12.5px;color:var(--sub);margin-top:6px}
+  .kpi .n{font-size:11.5px;color:#93a1b3;margin-top:4px}
+  .tl{position:relative;padding-left:26px;border-left:2px solid var(--line);margin:18px 0 8px 6px}
+  .tl .it{position:relative;padding:0 0 20px 18px}
+  .tl .it::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blue2)}
+  .tl .it.hot::before{border-color:var(--gold);background:var(--gold)}
+  .tl .d{font-size:12.5px;color:var(--blue2);font-weight:700;letter-spacing:.5px}
+  .tl .t{font-weight:600;font-size:14.5px}
+  .tl .c{font-size:13px;color:var(--sub)}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+  th{background:#eef3fa;color:var(--blue);font-weight:600;padding:10px 12px;text-align:left;border-bottom:2px solid var(--line)}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:hover td{background:#f5f8fd}
+  .chain{display:flex;gap:8px;align-items:stretch;margin:16px 0}
+  .chain .seg{flex:1;border-radius:10px;padding:14px 12px;font-size:12.5px;color:#fff}
+  .chain .seg b{display:block;font-size:14px;margin-bottom:6px}
+  .chain .arrow{align-self:center;color:#9aa8ba;font-size:18px}
+  .swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .swot .q{border-radius:12px;padding:18px 20px;font-size:13px}
+  .swot .q h4{font-size:15px;margin-bottom:10px}
+  .swot ul{padding-left:18px}.swot li{margin-bottom:6px}
+  .q.s{background:#eaf3ec;border:1px solid #cbe3d2}.q.s h4{color:var(--green)}
+  .q.w{background:#fdefe9;border:1px solid #f5d5c5}.q.w h4{color:var(--red)}
+  .q.o{background:#e8f0fb;border:1px solid #c8daf5}.q.o h4{color:var(--blue)}
+  .q.t{background:#fbf4e2;border:1px solid #eddcb0}.q.t h4{color:var(--gold)}
+  .stage{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .stage .st{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue2);border-radius:10px;padding:18px;font-size:13px}
+  .stage .st:nth-child(2){border-top-color:var(--gold)}
+  .stage .st:nth-child(3){border-top-color:var(--green)}
+  .stage .st h4{font-size:15px;margin-bottom:4px}
+  .stage .st .yr{font-size:12px;color:var(--sub);margin-bottom:10px}
+  .stage ul{padding-left:17px}.stage li{margin-bottom:5px}
+  .badge{display:inline-block;background:#eef3fa;color:var(--blue);font-size:11.5px;padding:1px 9px;border-radius:10px;margin:2px 3px 2px 0}
+  .callout{border-left:4px solid var(--gold);background:#fffdf5;padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0;font-size:14px}
+  .callout.blue{border-left-color:var(--blue);background:#f4f8fe}
+  .concl{background:linear-gradient(135deg,#0a2e5e,#0b4da2);color:#fff;border-radius:14px;padding:30px 34px;margin:26px 0}
+  .concl h3{color:#fff;font-size:18px}
+  .concl h3::before{background:var(--gold)}
+  .concl p{opacity:.92;font-size:14px}
+  footer{padding:40px 0 60px;color:#8a97a8;font-size:12.5px}
+  .toc{columns:2;font-size:13.5px;line-height:2.1;padding-left:20px}
+  @media(max-width:820px){.grid4,.grid3{grid-template-columns:1fr 1fr}.grid2,.swot,.stage{grid-template-columns:1fr}.chain{flex-direction:column}.cover h1{font-size:26px}}
+  @media print{body{background:#fff}.card,.kpi{box-shadow:none;break-inside:avoid}.chart{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="wrap">
+    <div class="tag">可行性研究报告 · 内部讨论稿</div>
+    <h1>数据要素行业进入可行性研究报告</h1>
+    <div class="sub">行业趋势 · 市场规模 · 发展方向 · 细分赛道 · 竞争格局 · 进入策略</div>
+    <div class="meta">
+      <span>编制：软通动力咨询子公司</span>
+      <span>日期：2026年7月</span>
+      <span>密级：内部资料</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- 摘要 -->
+<section>
+  <h2><span class="no">摘</span>核心结论</h2>
+  <div class="lead">先说结论，再摆证据。</div>
+  <div class="grid4">
+    <div class="kpi"><div class="v">2042.9亿</div><div class="l">2025年中国数据要素市场规模（预测）</div><div class="n">艾瑞咨询 / 中商产业研究院</div></div>
+    <div class="kpi"><div class="v">超2.3万亿</div><div class="l">2025年全国数据产业产值（预计）</div><div class="n">国家数据局局长刘烈宏，中国发展高层论坛2026年年会</div></div>
+    <div class="kpi"><div class="v">3000亿+</div><div class="l">2028年数据要素市场规模预期</div><div class="n">艾瑞咨询</div></div>
+    <div class="kpi"><div class="v">87% vs 11%</div><div class="l">商业大数据服务行业平均毛利率 vs 软通动力2025年毛利率</div><div class="n">灼识咨询 / 同花顺问财</div></div>
+  </div>
+  <div class="callout blue">
+    <b>总体判断：建议"积极审慎"进入，以"咨询+技术服务"轻资产模式切入，避开重资产数据囤积。</b><br>
+    数据要素已从"制度构建期"进入"价值释放期"——2026年被全国数据工作会议定调为"数据要素价值释放年"，同时是"数据要素×"三年行动计划收官之年与"十五五"开局之年，政策窗口明确。软通动力2025年毛利率仅11.2%（同花顺问财），而数据服务行业平均毛利率约87%，转型诉求与行业机会高度匹配。集团已有软通咨询、DataGo数据治理产品、可信大数据服务平台、天璇AI数据治理平台等存量能力，具备"低成本切入、高毛利跃迁"的现实基础。
+  </div>
+  <div class="card">
+    <b>报告目录</b>
+    <ol class="toc">
+      <li>行业趋势：政策演进与三大趋势判断</li>
+      <li>市场规模：多口径数据交叉验证</li>
+      <li>发展方向：五大确定性方向</li>
+      <li>细分领域：产业链全景与环节拆解</li>
+      <li>竞争格局：国内外主要公司对标</li>
+      <li>软通动力可行性分析（SWOT+路径）</li>
+      <li>风险提示</li>
+      <li>结论与行动建议</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 01 行业趋势 -->
+<section>
+  <h2><span class="no">01</span>行业趋势：政策驱动从"立规矩"转向"促释放"</h2>
+  <div class="lead">数据要素是中国首创的制度型赛道：2019年数据首次被列为生产要素，2022年"数据二十条"确立"三权分置"产权框架，2023年国家数据局挂牌，行业进入国家意志驱动的确定性通道。</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>政策演进时间线（2019–2026）</h3>
+      <div class="tl">
+        <div class="it"><div class="d">2019.11</div><div class="t">数据首次列为生产要素</div><div class="c">十九届四中全会，数据成为继土地、劳动力、资本、技术后的第五大生产要素</div></div>
+        <div class="it"><div class="d">2020.04</div><div class="t">要素市场化配置意见</div><div class="c">中央明确加快培育数据要素市场</div></div>
+        <div class="it"><div class="d">2021</div><div class="t">《数据安全法》《个人信息保护法》</div><div class="c">合规底座确立，数据全生命周期纳入监管框架</div></div>
+        <div class="it hot"><div class="d">2022.12</div><div class="t">"数据二十条"</div><div class="c">确立资源持有权、加工使用权、产品经营权"三权分置"，行业总纲</div></div>
+        <div class="it hot"><div class="d">2023.10</div><div class="t">国家数据局挂牌</div><div class="c">统筹数据基础制度建设与数字中国布局</div></div>
+        <div class="it hot"><div class="d">2024.01</div><div class="t">数据资产入表 + "数据要素×"三年行动</div><div class="c">财政部《企业数据资源相关会计处理暂行规定》施行；《"数据要素×"三年行动计划（2024—2026年）》发布</div></div>
+        <div class="it"><div class="d">2024.10–12</div><div class="t">公共数据意见 + 可信数据空间 + 数据基建指引</div><div class="c">中办国办《关于加快公共数据资源开发利用的意见》；《可信数据空间发展行动计划（2024—2028年）》；《国家数据基础设施建设指引》</div></div>
+        <div class="it"><div class="d">2025</div><div class="t">公共数据"1+3"政策体系落地</div><div class="c">登记管理暂行办法、授权运营实施规范、价格形成机制三文件齐发；3月国家公共数据资源登记平台上线；首批63个可信数据空间试点；全年出台政策30余项</div></div>
+        <div class="it hot"><div class="d">2025.12</div><div class="t">全国数据工作会议定调</div><div class="c">2026年为"数据要素价值释放年"；《关于培育数据流通服务机构 加快推进数据要素市场化价值化的意见》明确交易所/流通平台企业/数据商三类机构定位，首次要求对交易所"严控数量、适时整合优化"</div></div>
+        <div class="it hot"><div class="d">2026</div><div class="t">"十五五"开局：价值释放年</div><div class="c">《关于促进数据产业高质量发展的指导意见》《关于加强数据科技创新的实施意见》等出台；2月全国首单纯数据资产ABS获批；5月《信息技术 大数据 数据资产价值评估》国标实施；年内拟推30余项数据领域国家标准；"十五五"规划纲要提出数字经济核心产业增加值占GDP比重持续提升</div></div>
+      </div>
+      <div class="src">来源：中国政府网、国家数据局官网、证券时报、财联社公开报道整理</div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>趋势判断一：制度红利进入兑现期</h3>
+        <p style="font-size:13.5px">2025年前政策以"立规矩"为主（产权、入表、登记、授权运营），2026年起转向"抓落实、促协同"。公共数据资源登记"全国一本账"、授权运营价格机制、数据产权登记指引等细则密集落地，<b>合规化供给通道已打通</b>——目前数据流通机构挂牌产品中超60%内容源自开放的公共数据。</p>
+      </div>
+      <div class="card">
+        <h3>趋势判断二：AI成为最大需求引擎</h3>
+        <p style="font-size:13.5px">全国已建成高质量数据集超<b>10万个、规模超890PB</b>；2026年初全国首单"具身智能数据集"在江苏完成交易；国家数据局将在智能体、具身智能等前沿方向布局标准。"数据要素×AI"正取代单纯"数据交易"成为产业主叙事，数据价值主要通过AI训练与业务智能化间接兑现。</p>
+      </div>
+      <div class="card">
+        <h3>趋势判断三：从"建场所"转向"育机构"</h3>
+        <p style="font-size:13.5px">交易所由高峰期50余家进入优化重组，政策明确"严控数量"；省级数据集团29家全覆盖、地市级187家（覆盖64%地市）；央企设立数据公司近80家；国家数据集团组建提上日程。<b>市场主体分层定型，第三方专业服务（咨询、评估、合规、技术）缺口凸显——这正是咨询公司的生态位。</b></p>
+      </div>
+      <div class="card">
+        <h3>关键市场信号（2025–2026）</h3>
+        <table>
+          <tr><td>全国活跃数据总量（2025）</td><td><b>1.67 ZB</b>，同比+28.46%</td></tr>
+          <tr><td>企业数据产品/服务数量增速（2025）</td><td><b>+29.29%</b></td></tr>
+          <tr><td>数据交易额增速（2025）</td><td><b>+39.8%</b></td></tr>
+          <tr><td>行业龙头企业购买过数据的比例</td><td><b>约66%</b></td></tr>
+          <tr><td>可信数据空间首批试点</td><td><b>63个</b>，拓展900+应用场景、覆盖20大行业</td></tr>
+          <tr><td>2025"数据要素×"大赛</td><td>14个赛道、<b>2.3万+</b>参赛项目</td></tr>
+        </table>
+        <div class="src">来源：中国工业互联网研究院、国家数据局、人民邮电报（2026.01）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 市场规模 -->
+<section>
+  <h2><span class="no">02</span>市场规模：多口径交叉验证</h2>
+  <div class="lead">警示：数据要素存在"狭义流通口径"与"广义产业口径"之分，引用时必须区分来源，不可混用。本报告对三组权威数据分别标注出处。</div>
+  <div class="card">
+    <h3>中国数据要素市场规模（狭义流通口径，2019–2028E）</h3>
+    <div id="chartMarket" class="chart"></div>
+    <div class="src">2019–2024：国家工信安全发展研究中心、中商产业研究院（2023年1332亿元，+26.48%；2024年约1662亿元）；2025E/2028E：艾瑞咨询（2025年2042.9亿元，2028年有望突破3000亿元）。</div>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <h3>广义口径：数据产业规模</h3>
+      <p style="font-size:32px;font-weight:700;color:var(--blue)">2.3万亿+</p>
+      <p style="font-size:13px;color:var(--sub)">2024年全国数据产业产值已超2万亿元，2025年预计增长15%、规模超2.3万亿元。《关于促进数据产业高质量发展的指导意见》提出到2029年数据产业规模年均复合增长率超过15%。</p>
+      <div class="src">来源：国家数据局局长刘烈宏（中国发展高层论坛2026年年会）、国家数据局/工信部等六部门文件</div>
+    </div>
+    <div class="card">
+      <h3>高增长子赛道：商业大数据服务</h3>
+      <p style="font-size:32px;font-weight:700;color:var(--blue)">16%+ CAGR</p>
+      <p style="font-size:13px;color:var(--sub)">2023年市场规模501亿元，预计2028年达1112亿元；行业平均毛利率约87%（企查查2025H1毛利率90.74%、合合信息亦保持高位），"轻资产、高毛利"特征显著。</p>
+      <div class="src">来源：灼识咨询（经澎湃新闻2026.04报道引用）</div>
+    </div>
+    <div class="card">
+      <h3>全球口径：数据交易规模</h3>
+      <p style="font-size:32px;font-weight:700;color:var(--blue)">$1261亿→$3708亿</p>
+      <p style="font-size:13px;color:var(--sub)">2023年全球数据交易规模约1261亿美元，预计2030年达3708亿美元。中国以制度创新+公共数据开放形成差异化路径，增速高于全球均值。</p>
+      <div class="src">来源：《2024年中国数据交易市场研究分析报告》</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>数据资产入表进展：资产化从纸面落到账面</h3>
+    <div class="grid2">
+      <div id="chartRuzhang" class="chart" style="height:330px"></div>
+      <div>
+        <table style="margin-top:10px">
+          <tr><th>指标</th><th>数值</th></tr>
+          <tr><td>A股披露数据资源入表公司（2025年报）</td><td><b>136家</b></td></tr>
+          <tr><td>入表总金额</td><td><b>37.86亿元</b></td></tr>
+          <tr><td>计入"无形资产"比例</td><td>31.20亿元，占<b>82.42%</b></td></tr>
+          <tr><td>三大运营商合计</td><td>21.00亿元，占<b>55.46%</b></td></tr>
+          <tr><td>非上市公司入表披露（至2026.3）</td><td><b>417家</b>，累计获融资20.92亿元</td></tr>
+          <tr><td>入表金额头部企业</td><td>中国移动11.05亿、科大讯飞3.15亿、中国联通3.1亿、中国电信2.09亿、同方股份1.6亿</td></tr>
+        </table>
+        <div class="src">来源：上海交通大学上海高级金融学院《中国企业数据资产入表情况跟踪报告》2025年年度报告（2026.06发布）。入表直接催生"数据资产盘点—合规审查—价值评估—会计处理—融资变现"第三方服务需求链，是咨询公司最确定的增量市场之一。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 发展方向 -->
+<section>
+  <h2><span class="no">03</span>发展方向：五大确定性方向</h2>
+  <div class="lead">基于政策文本与产业实践，判断2026–2030年行业沿五个方向演进。</div>
+  <div class="card">
+    <table>
+      <tr><th style="width:20%">方向</th><th style="width:46%">内涵与进展</th><th>对应商业机会</th></tr>
+      <tr><td><b>1. 公共数据授权运营规模化</b></td><td>"1+3"政策体系落地，超30地发布授权运营专门文件；国家公共数据资源登记平台上线形成"全国一本账"；100个公共数据"跑起来"示范场景。医保、气象、时空、海关数据最先跑通。</td><td>授权运营平台建设与代运营、场景方案设计、价格评估</td></tr>
+      <tr><td><b>2. 可信数据空间成为流通主载体</b></td><td>《可信数据空间发展行动计划（2024—2028年）》目标2028年建成100个以上；首批63个试点（企业/行业/城市三类）已拓展900+场景，覆盖汽车、能源、医疗、物流、农业机械等行业。</td><td>空间规划咨询、技术架构建设、运营规则设计、互联互通改造</td></tr>
+      <tr><td><b>3. 高质量数据集与AI深度融合</b></td><td>高质量数据集超10万个/890PB；7个城市数据标注基地（成都、沈阳、合肥等）已建数据集524个、服务大模型163个；工信部与国家数据局2026年推出"模数共振"行动，构建"数据—模型—场景"价值闭环。</td><td>数据集建设与标注服务、AI训练数据合规供给、行业知识库/模型库</td></tr>
+      <tr><td><b>4. 数据资产化与金融化</b></td><td>入表常态化（A股136家/37.86亿元）；数据资产质押贷款、信托、ABS等金融工具落地——2026年2月全国首单纯数据资产ABS获批，数据首次脱离主体信用成为证券化底层资产。</td><td>入表咨询、价值评估、数据资产融资方案设计、登记确权服务</td></tr>
+      <tr><td><b>5. 全国一体化数据市场</b></td><td>按全域/区域/城市三层节点推进国家数据基础设施（2025年底已建7个区域节点、约50个城市节点，覆盖80%省区市）；"五统一、一开放"；"数据要素×"向工业制造、医疗健康、城市治理等12+领域纵深。</td><td>节点建设与互联互通集成、跨区域流通合规方案、行业场景解决方案</td></tr>
+    </table>
+    <div class="src">来源：国家数据局政策文件、人民邮电报（2026.01）、证券时报（2026.01）、中国工业互联网研究院</div>
+  </div>
+</section>
+
+<!-- 04 细分领域 -->
+<section>
+  <h2><span class="no">04</span>细分领域：产业链全景与环节拆解</h2>
+  <div class="lead">数据要素产业链分"供给—流通—应用"三大环节，细分为采集、存储、加工、流通交易、分析应用、安全与生态保障六大板块。</div>
+  <div class="card">
+    <h3>产业链全景图</h3>
+    <div class="chain">
+      <div class="seg" style="background:#0b4da2"><b>数据供给</b>公共数据（政务）<br>企业数据（央企/平台/工业）<br>个人数据（授权）</div>
+      <div class="arrow">→</div>
+      <div class="seg" style="background:#1460c8"><b>采集与存储</b>传感器/爬虫/汇聚<br>数据库/数据湖/云存储</div>
+      <div class="arrow">→</div>
+      <div class="seg" style="background:#2b6fd4"><b>加工与治理</b>清洗/标注/脱敏<br>数据治理/质量/主数据</div>
+      <div class="arrow">→</div>
+      <div class="seg" style="background:#5a8fe0"><b>流通与交易</b>交易所/流通平台<br>数据商/可信数据空间<br>隐私计算/区块链</div>
+      <div class="arrow">→</div>
+      <div class="seg" style="background:#7aa3e5"><b>分析与应用</b>BI/AI训练<br>行业数据产品<br>入表/数据金融</div>
+      <div class="arrow">→</div>
+      <div class="seg" style="background:#b8860b"><b>安全与生态保障</b>数据安全/合规<br>评估/审计/法律服务</div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>市场结构（口径A：数据要素流通市场，2024）</h3>
+      <div id="chartPie" class="chart" style="height:340px"></div>
+      <div class="src">来源：智研咨询《中国数据要素流通行业市场运营态势及发展前景研判报告》。数据安全及服务占比近半，说明"合规流通能力"是当前市场最大付费点。</div>
+    </div>
+    <div class="card">
+      <h3>市场结构（口径B：数据要素市场头部板块，2024）</h3>
+      <div id="chartBar" class="chart" style="height:340px"></div>
+      <div class="src">来源：国家工信安全发展研究中心、中商产业研究院。两口径统计范围不同，并列展示以避免误读。</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>六大细分赛道拆解与软通动力适配度</h3>
+    <table>
+      <tr><th style="width:14%">细分赛道</th><th style="width:28%">内容</th><th style="width:28%">代表参与者</th><th style="width:11%">增长性</th><th>软通适配度</th></tr>
+      <tr><td><b>数据采集</b></td><td>传感器、物联网采集、网络爬虫、数据汇聚</td><td>海天瑞声、拓尔思、各类IoT厂商</td><td>平稳</td><td>★★ 有IoT与工业互联网项目经验，非主攻方向</td></tr>
+      <tr><td><b>数据存储</b></td><td>数据库、数据湖、云存储、数据基础设施</td><td>华为、阿里云、星环科技、易华录（数据湖）、三大运营商</td><td>平稳</td><td>★★★ 华为GaussDB/昇腾生态深度合作，信创全栈</td></tr>
+      <tr><td><b>数据加工治理</b></td><td>清洗、标注、脱敏、数据治理、主数据管理</td><td>软通动力（DataGo）、星环科技、普元信息、各数据标注基地</td><td><b>高</b>（AI标注需求爆发）</td><td><b>★★★★★ 存量主业，DataGo+天璇平台已在售</b></td></tr>
+      <tr><td><b>流通交易</b></td><td>交易所、流通平台、数据商、数据经纪、可信数据空间、隐私计算</td><td>33家交易所、蚂蚁数科、蓝象智联、洞见科技、优刻得（安全屋）</td><td><b>高</b>（政策强推）</td><td>★★★★ 可信大数据服务平台可升级为空间技术方案</td></tr>
+      <tr><td><b>分析与应用</b></td><td>BI、AI训练数据、行业数据产品（金融/医疗/交通/工业）</td><td>同花顺、上海钢联、每日互动、国新健康、久远银海、中科星图</td><td><b>最高</b>（场景纵深）</td><td><b>★★★★★ 金融（软通金科）、制造、能源、交通客户存量深厚</b></td></tr>
+      <tr><td><b>安全与生态保障</b></td><td>数据安全、合规咨询、价值评估、审计、入表服务</td><td>奇安信、深信服、资产评估机构、会计师事务所、律所</td><td><b>高</b>（占比近半）</td><td><b>★★★★ 咨询子公司天然生态位，可与安全厂商结盟</b></td></tr>
+    </table>
+    <div class="src">适配度为本报告基于软通动力公开业务布局的定性评估</div>
+  </div>
+</section>
+
+<!-- 05 竞争格局 -->
+<section>
+  <h2><span class="no">05</span>竞争格局：国内外主要公司</h2>
+  <div class="lead">国内市场呈"国家队主导资源、交易所搭台、数据商唱戏、技术商赋能"的四层结构；国外无"数据要素"制度概念，但对标企业揭示了数据业务的盈利形态与天花板。</div>
+  <div class="card">
+    <h3>国内竞争格局分层</h3>
+    <table>
+      <tr><th style="width:15%">层级</th><th style="width:42%">代表公司/机构</th><th>定位与动向</th></tr>
+      <tr><td><b>国家队/央企系</b></td><td>国家数据集团（筹建中）、中国电子（深桑达A·中国电子云）、太极股份、中国软件、易华录；三大运营商；近80家央企数据公司</td><td>掌握公共数据与央国企数据资源，承接国家级数据基础设施，资源垄断性强</td></tr>
+      <tr><td><b>交易所/流通平台</b></td><td>上海、深圳、北京国际、广州、贵阳等33家数据交易所（2025年5月优化重组后）</td><td>政策要求"严控数量、整合优化"、强化公益定位；头部所跑通规模，部分中小所仍依赖政府补贴</td></tr>
+      <tr><td><b>地方数据集团</b></td><td>29家省级数据集团（全覆盖）、187家地市级数据集团</td><td>地方公共数据授权运营主体，区域垄断，是技术服务商最重要的甲方群体</td></tr>
+      <tr><td><b>垂直数据商</b></td><td>金融：同花顺、东方财富、万得；大宗：上海钢联；营销：每日互动；AI训练数据：海天瑞声；舆情/确权：人民网、新华网；医保：国新健康、久远银海；时空：中科星图、航天宏图、超图软件；商业查询：企查查（IPO已受理）、合合信息</td><td>在单一领域拥有稀缺数据资源或牌照，毛利率高（商业查询类87%+），既是潜在竞争者也是合作方</td></tr>
+      <tr><td><b>技术与安全服务商</b></td><td>星环科技（大数据基础软件）、蚂蚁数科（隐私计算）、蓝象智联、洞见科技、优刻得（安全屋）、奇安信、深信服；<b>软通动力（DataGo / 天璇 / 可信大数据服务平台）</b></td><td>卖"铲子"：治理工具、流通技术、安全合规。软通处于此层，向上（咨询）与向下（场景）延伸空间大</td></tr>
+      <tr><td><b>第三方专业机构</b></td><td>资产评估机构、四大会计师事务所、律所、检测机构；<b>各咨询公司（软通咨询机会位）</b></td><td>入表、登记、评估、合规审查的法定环节参与者，市场刚刚起量、格局未定</td></tr>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>头部数据交易所交易规模对比</h3>
+      <div id="chartExchange" class="chart" style="height:350px"></div>
+      <div class="src">来源：各交易所公开披露（2025年中，媒体汇总）。注意口径差异：上数所为2024年单年交易额，其余为累计交易额；北数所按数据量计（截至2025.6累计2250TB、近三年年均增长超200%、高频调用超1亿次），未纳入金额对比。</div>
+    </div>
+    <div class="card">
+      <h3>国外对标：数据业务的三种盈利形态</h3>
+      <div id="chartGlobal" class="chart" style="height:350px"></div>
+      <div class="src">来源：公司财报（Palantir 2025全年营收44.75亿美元；Snowflake FY2026截至2026年1月营收36.26亿美元）、Sacra（Databricks 2025年9月年化收入48亿美元，估值1340亿美元）。</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>国外主要公司一览</h3>
+    <table>
+      <tr><th style="width:16%">公司</th><th style="width:20%">定位</th><th style="width:34%">业务模式</th><th>对软通的启示</th></tr>
+      <tr><td><b>Palantir</b></td><td>数据操作系统+AI平台</td><td>2025年营收44.75亿美元（同比约+56%），政府（Gotham）+商业（Foundry）双轮，AIP（AI平台）驱动爆发</td><td>"数据平台+行业Know-How+AI"是高估值公式；咨询式交付（FDE模式）可产品化</td></tr>
+      <tr><td><b>Snowflake</b></td><td>AI数据云</td><td>FY2026营收36.26亿美元，客户超1.1万家；Marketplace实现数据产品跨云流通，净收入留存率125%+</td><td>数据流通的"货架+结算"平台模式已验证，消费制计费替代项目制</td></tr>
+      <tr><td><b>Databricks</b></td><td>Lakehouse+AI</td><td>2025年9月年化收入48亿美元（+55%），估值1340亿美元；AI产品年化收入18个月内达10亿美元</td><td>数据底座之上长AI应用是增长最快的第二曲线</td></tr>
+      <tr><td><b>数据交易/市场类</b></td><td>AWS Data Exchange、Snowflake Marketplace、Bloomberg、标普全球、LSEG</td><td>云平台内嵌数据市场抽佣；金融数据终端订阅制（高粘性、高毛利）</td><td>订阅制数据产品是终局形态之一，但需独占数据源支撑</td></tr>
+      <tr><td><b>治理与隐私计算</b></td><td>Collibra、Informatica、LiveRamp、Habu</td><td>数据目录/治理SaaS、数据洁净室（Data Clean Room）</td><td>对应国内"可信数据空间"技术栈，可寻找代理/集成合作</td></tr>
+    </table>
+    <div class="src">来源：公司财报及公开资料整理（2026年7月）</div>
+  </div>
+</section>
+
+<!-- 06 可行性分析 -->
+<section>
+  <h2><span class="no">06</span>软通动力可行性分析</h2>
+  <div class="lead">转型的必要性来自财务结构，转型的可能性来自存量能力。两头都成立，剩下的是路径选择。</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>为什么必须转：毛利率的剪刀差</h3>
+      <div id="chartMargin" class="chart" style="height:330px"></div>
+      <div class="src">软通动力财务数据来源：同花顺问财（2025年营收350.90亿元/+12.05%，归母净利润2.06亿元，毛利率11.20%；2024年营收313.16亿元/+78.13%系同方计算机并表，归母净利润1.80亿元）。行业毛利率：灼识咨询（商业大数据服务行业平均约87%）。</div>
+    </div>
+    <div class="card">
+      <h3>凭什么能转：存量能力盘点</h3>
+      <table>
+        <tr><th style="width:30%">能力域</th><th>已有资产（公开信息）</th></tr>
+        <tr><td>咨询品牌</td><td><b>软通咨询</b>——"数据服务与数据要素应用"业务线，数据使能咨询+实施端到端，覆盖制造、零售、交通、餐饮等行业</td></tr>
+        <tr><td>数据产品</td><td><b>DataGo数据治理产品</b>（数据标准/质量/元数据/安全，支持信创）、<b>可信大数据服务平台</b>（数据资源化→资产化两阶段）、<b>天璇AI数据治理平台</b>、AutoAgent智能体平台</td></tr>
+        <tr><td>行业客户</td><td>金融（软通金科：银行/保险/证券/财务公司）、制造、能源电力、交通、央国企——与"数据要素×"重点行业高度重合</td></tr>
+        <tr><td>生态位</td><td>华为深度绑定（DataArts Studio数据使能、ModelArts、昇腾/鸿蒙/鲲鹏/GaussDB根技术）、2023年数据要素服务商Top30、DCMM十佳案例</td></tr>
+        <tr><td>软硬一体</td><td>并购同方计算机后具备"算力硬件+数据软件+AI平台"全栈交付能力</td></tr>
+        <tr><td>财务体量</td><td>2025年营收350.9亿元（同花顺问财），具备规模化交付与垫资能力</td></tr>
+      </table>
+      <div class="src">来源：软通动力官网及公开新闻</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>SWOT分析</h3>
+    <div class="swot">
+      <div class="q s"><h4>S 优势</h4><ul>
+        <li>数据治理产品与咨询能力现成，无需从零研发，边际投入低</li>
+        <li>350亿营收规模带来的央国企/金融大客户信任背书与交付网络</li>
+        <li>华为生态+信创全栈，契合公共数据与国资场景的自主可控要求</li>
+        <li>"咨询+产品+实施"一体化，恰好匹配数据要素"重方案、重落地"的采购特征</li>
+      </ul></div>
+      <div class="q w"><h4>W 劣势</h4><ul>
+        <li>不持有稀缺数据资源，无法做"数据地主"，只能靠服务变现</li>
+        <li>整体毛利率11.2%、净利率约0.6%（2025），对新业务亏损容忍度低</li>
+        <li>品牌心智仍是"IT外包商"，高端咨询定价权弱于MBB与四大</li>
+        <li>数据资产评估、牌照类资质（评估/审计）需与持牌机构合作补足</li>
+      </ul></div>
+      <div class="q o"><h4>O 机会</h4><ul>
+        <li>2026"价值释放年"：制度细则落地催生入表、登记、授权运营、可信数据空间四大刚性服务需求</li>
+        <li>央国企数据公司（近80家）与地方数据集团（216家）普遍缺技术、缺运营，需要外部伙伴</li>
+        <li>AI高质量数据集与"模数共振"行动打开标注、治理、行业知识库增量</li>
+        <li>交易所整合期，技术输出（互联互通、登记系统）窗口打开</li>
+      </ul></div>
+      <div class="q t"><h4>T 威胁</h4><ul>
+        <li>国家队（运营商、央企数据公司、地方数据集团）既当甲方又当竞争者，可能内化服务环节</li>
+        <li>场内交易尚未全面跑通，部分交易所靠补贴，市场付费意愿仍需培育</li>
+        <li>确权、估值、跨境规则仍在完善，政策执行节奏存在不确定性</li>
+        <li>蚂蚁数科、星环等技术商与四大咨询同时卡位，价格竞争风险</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>进入吸引力评估（雷达图，5分制）</h3>
+      <div id="chartRadar" class="chart" style="height:360px"></div>
+      <div class="src">本报告评估：市场增长、政策确定性、能力匹配、毛利改善空间四维度得分高；竞争烈度（分越高竞争越温和）与盈利兑现周期是主要短板。</div>
+    </div>
+    <div class="card">
+      <h3>建议的六大切入点（按优先级）</h3>
+      <table>
+        <tr><th style="width:8%">序</th><th style="width:34%">切入点</th><th>逻辑</th></tr>
+        <tr><td>1</td><td><b>数据资产化咨询</b><br><span class="badge">入表</span><span class="badge">登记</span><span class="badge">评估</span></td><td>轻资产、需求刚性（136家A股+417家非上市企业已入场）、咨询子公司直接承接</td></tr>
+        <tr><td>2</td><td><b>公共数据授权运营技术伙伴</b></td><td>绑定地方数据集团与行业主管部门，输出平台+运营规则，吃"1+3"政策落地红利</td></tr>
+        <tr><td>3</td><td><b>可信数据空间建设运营</b></td><td>63个试点只是开始（2028年目标100+），可信大数据服务平台顺势升级，做企业/行业级空间方案商</td></tr>
+        <tr><td>4</td><td><b>高质量数据集+AI训练数据服务</b></td><td>天璇平台+华为ModelArts协同，卡位"数据要素×AI"最大需求引擎</td></tr>
+        <tr><td>5</td><td><b>行业数据产品共创</b><br><span class="badge">金融</span><span class="badge">能源</span><span class="badge">制造</span></td><td>与软通金科、能源、制造存量客户共创数据产品，从"做项目"升级为"分成长"</td></tr>
+        <tr><td>6</td><td><b>数据要素研究+标准话语权</b></td><td>以咨询子公司为主体参与国标/行标、发布指数白皮书，抢占行业心智，反哺获客</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <h3>三阶段进入路径（2026–2029）</h3>
+    <div class="stage">
+      <div class="st"><h4>第一阶段：试点卡位</h4><div class="yr">2026 H2 – 2027 H1（12个月）</div><ul>
+        <li>组建数据要素咨询事业部，打包"入表+登记+治理"标准化服务包</li>
+        <li>在3–5个存量大客户落地入表/授权运营标杆项目</li>
+        <li>申报可信数据空间试点技术伙伴，加入2–3家头部交易所数商生态</li>
+        <li>目标：新业务签单1–2亿元，跑通交付方法论</li>
+      </ul></div>
+      <div class="st"><h4>第二阶段：规模复制</h4><div class="yr">2027 – 2028</div><ul>
+        <li>方法论产品化：DataGo升级"数据资产化套件"，天璇升级"AI数据集工厂"</li>
+        <li>绑定10+地方数据集团/央企数据公司，形成年度框架服务</li>
+        <li>金融、能源各打磨1–2个可分成数据产品</li>
+        <li>目标：数据要素相关收入5–10亿元，毛利率30%+</li>
+      </ul></div>
+      <div class="st"><h4>第三阶段：生态运营</h4><div class="yr">2028 – 2029</div><ul>
+        <li>从项目制转向"平台订阅+交易分成+运营服务费"混合收入</li>
+        <li>主导或参编国家级标准，发布行业指数，确立咨询品牌</li>
+        <li>评估并购1家垂直数据商（补数据资源短板）</li>
+        <li>目标：成为数据要素第三方服务第一梯队，收入占比与毛利贡献双升</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 风险 -->
+<section>
+  <h2><span class="no">07</span>风险提示</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:22%">风险</th><th style="width:46%">说明</th><th>应对建议</th></tr>
+      <tr><td><b>政策执行不及预期</b></td><td>确权、估值、收益分配细则仍在完善；区域/行业规则割裂，跨域流通存在摩擦</td><td>轻资产模式为主，按项目回款，不做长周期重投入对赌</td></tr>
+      <tr><td><b>商业模式未跑通</b></td><td>部分交易所市场化交易占比低、依赖补贴；场外交易活跃于场内，付费意愿待培育</td><td>收入锚定"咨询费+建设费"等确定性现金流，分成类收入视为期权</td></tr>
+      <tr><td><b>国家队内化服务</b></td><td>数据集团、央企数据公司可能自建团队替代外部服务商</td><td>定位为"能力溢出期的补位者"，以联合运营/人才共育绑定，而非纯外包</td></tr>
+      <tr><td><b>数据安全与合规</b></td><td>《数据安全法》《个保法》全生命周期监管，泄露与越权使用将带来声誉与法律风险</td><td>设立独立数据合规官，交付全程留痕，购买职业责任保险</td></tr>
+      <tr><td><b>竞争加剧</b></td><td>四大、MBB下沉与蚂蚁数科等技术商双向夹击，咨询单价承压</td><td>用"行业Know-How+产品化交付"打差异化，避免纯方案竞标</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 08 结论 -->
+<section>
+  <h2><span class="no">08</span>结论与行动建议</h2>
+  <div class="concl">
+    <h3>结论：进入，且现在就是窗口期</h3>
+    <p><b>1）市场成立：</b>狭义数据要素市场2025年约2043亿元、2028年看3000亿+（艾瑞咨询），广义数据产业2025年超2.3万亿元（国家数据局），增速15%+，处于政策与需求共振的早周期。</p>
+    <p><b>2）时机成立：</b>2026"价值释放年"细则密集落地，入表、授权运营、可信数据空间、高质量数据集四类需求同时起量，而第三方专业服务供给格局未定——先卡位者定规则。</p>
+    <p><b>3）能力成立：</b>软通动力已有咨询品牌、DataGo/天璇/可信平台三件产品、金融能源制造客户存量与华为生态，切入边际成本低；11.2%的毛利率 vs 行业87%的服务毛利率，转型财务弹性巨大。</p>
+    <p><b>4）模式必须克制：</b>不做数据囤积、不赌交易抽佣，坚持"咨询+产品+运营服务"轻资产路线，以确定性现金流业务养长期分成型业务。</p>
+    <p style="margin-top:14px"><b>未来90天行动清单：</b>① 成立数据要素业务专项组并核定首期预算；② 选择3个存量大客户启动入表/授权运营试点；③ 完成与2家头部交易所、1家资产评估机构的生态签约；④ 申报可信数据空间试点技术伙伴；⑤ 发布首份行业白皮书抢占话语权。</p>
+  </div>
+</section>
+
+<!-- INSERT_SECTIONS -->
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <b>主要数据来源：</b>国家数据局官网及政策文件、中国政府网、艾瑞咨询、中商产业研究院、国家工信安全发展研究中心、智研咨询、灼识咨询、上海交通大学上海高级金融学院《中国企业数据资产入表情况跟踪报告》（2026.06）、《2024年中国数据交易市场研究分析报告》、证券时报、财联社、人民邮电报、澎湃新闻、Snowflake/Palantir公司财报、Sacra（Databricks）、同花顺问财（软通动力财务数据）、软通动力官网。<br>
+    本报告为内部可行性研究讨论稿，不同机构统计口径存在差异，引用时已逐一标注来源，请以原始出处为准。预测数据存在不确定性，不构成投资建议。
+  </div>
+</footer>
+
+<script>
+const BLUE='#0b4da2',BLUE2='#2b6fd4',GOLD='#b8860b',GRAY='#8a97a8';
+const baseText={color:'#1a2332',fontFamily:'PingFang SC,Microsoft YaHei,sans-serif'};
+function mk(id){const el=document.getElementById(id);if(!el)return null;const c=echarts.init(el);window.addEventListener('resize',()=>c.resize());return c}
+
+// 1. 市场规模
+let c1=mk('chartMarket');
+if(c1)c1.setOption({
+  textStyle:baseText,
+  grid:{left:60,right:30,top:50,bottom:40},
+  tooltip:{trigger:'axis',formatter:p=>{const d=p[0];return d.name+'年<br/>市场规模：<b>'+d.value+' 亿元</b>'}},
+  xAxis:{type:'category',data:['2019','2020','2021','2022','2023','2024','2025E','2028E'],axisLine:{lineStyle:{color:'#c9d4e2'}}},
+  yAxis:{type:'value',name:'亿元',splitLine:{lineStyle:{color:'#edf1f7'}}},
+  series:[{type:'bar',barWidth:'55%',
+    data:[
+      {value:375},{value:545},{value:815},{value:1019},{value:1332},{value:1662},
+      {value:2043,itemStyle:{color:GOLD}},{value:3000,itemStyle:{color:'#d4a017',borderType:'dashed'}}
+    ],
+    itemStyle:{color:BLUE2,borderRadius:[5,5,0,0]},
+    label:{show:true,position:'top',fontSize:11,color:'#5a6b7f'},
+    markLine:{symbol:'none',lineStyle:{color:GOLD,type:'dashed'},label:{formatter:'CAGR≈16–26%',position:'insideEndTop',color:GOLD},data:[[{coord:['2023',1332]},{coord:['2028E',3000]}]]}
+  }]
+});
+
+// 2. 入表头部企业
+let c2=mk('chartRuzhang');
+if(c2)c2.setOption({
+  textStyle:baseText,
+  grid:{left:90,right:50,top:30,bottom:30},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>p[0].name+'<br/>入表金额：<b>'+p[0].value+' 亿元</b>'},
+  xAxis:{type:'value',name:'亿元',splitLine:{lineStyle:{color:'#edf1f7'}}},
+  yAxis:{type:'category',inverse:true,data:['中国移动','科大讯飞','中国联通','中国电信','同方股份'],axisLine:{lineStyle:{color:'#c9d4e2'}}},
+  series:[{type:'bar',barWidth:'52%',data:[11.05,3.15,3.10,2.09,1.60],
+    itemStyle:{color:p=>['#0b4da2','#2b6fd4','#5a8fe0','#8ab0ea','#b8860b'][p.dataIndex],borderRadius:[0,5,5,0]},
+    label:{show:true,position:'right',fontSize:11,color:'#5a6b7f'}}],
+  title:{text:'2025年报入表金额Top5（亿元）',left:'center',top:0,textStyle:{fontSize:13,color:'#5a6b7f',fontWeight:'normal'}}
+});
+
+// 3. 口径A 饼图
+let c3=mk('chartPie');
+if(c3)c3.setOption({
+  textStyle:baseText,
+  tooltip:{trigger:'item',formatter:'{b}<br/>占比：<b>{d}%</b>'},
+  legend:{bottom:0,textStyle:{fontSize:12,color:'#5a6b7f'}},
+  series:[{type:'pie',radius:['42%','68%'],center:['50%','44%'],
+    itemStyle:{borderColor:'#fff',borderWidth:2,borderRadius:6},
+    label:{formatter:'{b}\n{d}%',fontSize:12,color:'#1a2332'},
+    data:[
+      {value:46.51,name:'数据安全及服务',itemStyle:{color:'#0b4da2'}},
+      {value:28.52,name:'数据交易',itemStyle:{color:'#2b6fd4'}},
+      {value:19.74,name:'数据加工',itemStyle:{color:'#8ab0ea'}},
+      {value:5.17,name:'数据采集',itemStyle:{color:'#b8860b'}}
+    ]}]
+});
+
+// 4. 口径B 条形图
+let c4=mk('chartBar');
+if(c4)c4.setOption({
+  textStyle:baseText,
+  grid:{left:60,right:40,top:40,bottom:35},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>p[0].name+'<br/>占比：<b>'+p[0].value+'%</b>'},
+  xAxis:{type:'category',data:['数据存储','数据分析','数据加工','其他板块\n(交易/服务/生态/采集)'],axisLabel:{interval:0,fontSize:11},axisLine:{lineStyle:{color:'#c9d4e2'}}},
+  yAxis:{type:'value',name:'占比 %',max:40,splitLine:{lineStyle:{color:'#edf1f7'}}},
+  series:[{type:'bar',barWidth:'50%',data:[
+    {value:22.09,itemStyle:{color:'#0b4da2'}},
+    {value:21.47,itemStyle:{color:'#2b6fd4'}},
+    {value:19.63,itemStyle:{color:'#5a8fe0'}},
+    {value:36.81,itemStyle:{color:'#c9d4e2'}}],
+    itemStyle:{borderRadius:[5,5,0,0]},
+    label:{show:true,position:'top',fontSize:11,color:'#5a6b7f',formatter:'{c}%'}}]
+});
+
+// 5. 交易所对比
+let c5=mk('chartExchange');
+if(c5)c5.setOption({
+  textStyle:baseText,
+  grid:{left:110,right:60,top:40,bottom:30},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},
+    formatter:p=>{const m={'深圳数据交易所':'累计交易额','上海数据交易所':'2024年单年交易额','广州数据交易所':'累计交易额','贵阳大数据交易所':'累计交易额'};return p[0].name+'<br/>'+m[p[0].name]+'：<b>'+p[0].value+' 亿元</b>'}},
+  xAxis:{type:'value',name:'亿元',splitLine:{lineStyle:{color:'#edf1f7'}}},
+  yAxis:{type:'category',inverse:true,data:['深圳数据交易所','上海数据交易所','广州数据交易所','贵阳大数据交易所'],axisLine:{lineStyle:{color:'#c9d4e2'}}},
+  series:[{type:'bar',barWidth:'50%',
+    data:[
+      {value:150,itemStyle:{color:'#0b4da2'}},
+      {value:50,itemStyle:{color:'#b8860b'}},
+      {value:25,itemStyle:{color:'#5a8fe0'}},
+      {value:20,itemStyle:{color:'#8ab0ea'}}],
+    itemStyle:{borderRadius:[0,5,5,0]},
+    label:{show:true,position:'right',fontSize:11,color:'#5a6b7f',
+      formatter:p=>p.value+'亿元'+({'深圳数据交易所':'（累计，至2024末）','上海数据交易所':'（2024单年）','广州数据交易所':'（累计，至2024）','贵阳大数据交易所':'（累计，至2024）'}[p.name])}}],
+  title:{text:'金色=单年口径，蓝色=累计口径，不可直接横向比较增速',left:'center',top:0,textStyle:{fontSize:11,color:'#8a97a8',fontWeight:'normal'}}
+});
+
+// 6. 国外三强
+let c6=mk('chartGlobal');
+if(c6)c6.setOption({
+  textStyle:baseText,
+  grid:{left:60,right:60,top:50,bottom:40},
+  tooltip:{trigger:'axis'},
+  legend:{bottom:0,textStyle:{fontSize:12}},
+  xAxis:{type:'category',data:['Databricks\n(年化ARR)','Palantir\n(2025)','Snowflake\n(FY2026)'],axisLabel:{interval:0,fontSize:11},axisLine:{lineStyle:{color:'#c9d4e2'}}},
+  yAxis:[{type:'value',name:'营收（亿美元）',splitLine:{lineStyle:{color:'#edf1f7'}}},
+         {type:'value',name:'同比增速 %',max:70,splitLine:{show:false}}],
+  series:[
+    {name:'营收（亿美元）',type:'bar',barWidth:'45%',
+     data:[{value:48,itemStyle:{color:'#0b4da2'}},{value:44.75,itemStyle:{color:'#2b6fd4'}},{value:36.26,itemStyle:{color:'#5a8fe0'}}],
+     itemStyle:{borderRadius:[5,5,0,0]},label:{show:true,position:'top',fontSize:12,fontWeight:'bold',color:'#1a2332'}},
+    {name:'同比增速（%）',type:'line',yAxisIndex:1,symbol:'circle',symbolSize:10,
+     lineStyle:{color:GOLD,width:2.5},itemStyle:{color:GOLD},
+     data:[55,56,25],label:{show:true,position:'top',formatter:'+{c}%',color:GOLD,fontWeight:'bold'}}
+  ]
+});
+
+// 7. 毛利率剪刀差
+let c7=mk('chartMargin');
+if(c7)c7.setOption({
+  textStyle:baseText,
+  grid:{left:130,right:60,top:30,bottom:30},
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>p[0].name+'<br/>毛利率：<b>'+p[0].value+'%</b>'},
+  xAxis:{type:'value',name:'%',max:100,splitLine:{lineStyle:{color:'#edf1f7'}}},
+  yAxis:{type:'category',inverse:true,
+    data:['企查查(2025H1)','合合信息(科创板)','商业大数据服务行业均值','Snowflake产品毛利率','软通动力(2024)','软通动力(2025)'],
+    axisLabel:{fontSize:11},axisLine:{lineStyle:{color:'#c9d4e2'}}},
+  series:[{type:'bar',barWidth:'55%',
+    data:[
+      {value:90.74,itemStyle:{color:'#0b4da2'}},
+      {value:88.5,itemStyle:{color:'#2b6fd4'}},
+      {value:87,itemStyle:{color:'#5a8fe0'}},
+      {value:71,itemStyle:{color:'#8ab0ea'}},
+      {value:12.46,itemStyle:{color:'#c0392b'}},
+      {value:11.20,itemStyle:{color:'#e74c3c'}}],
+    itemStyle:{borderRadius:[0,5,5,0]},
+    label:{show:true,position:'right',fontSize:11,color:'#5a6b7f',formatter:'{c}%'}}]
+});
+
+// 8. 雷达图
+let c8=mk('chartRadar');
+if(c8)c8.setOption({
+  textStyle:baseText,
+  tooltip:{},
+  radar:{
+    indicator:[
+      {name:'市场增长性',max:5},{name:'政策确定性',max:5},{name:'能力匹配度',max:5},
+      {name:'毛利改善空间',max:5},{name:'竞争温和度',max:5},{name:'盈利兑现速度',max:5}],
+    radius:'62%',center:['50%','52%'],
+    axisName:{color:'#1a2332',fontSize:12},
+    splitArea:{areaStyle:{color:['#f7f9fc','#eef3fa']}},
+    splitLine:{lineStyle:{color:'#d5deea'}},axisLine:{lineStyle:{color:'#c9d4e2'}}
+  },
+  series:[{type:'radar',
+    data:[{value:[4.5,4.5,4,4.5,2.5,3],name:'数据要素行业（软通视角）',
+      areaStyle:{color:'rgba(43,111,212,.25)'},lineStyle:{color:'#0b4da2',width:2.5},itemStyle:{color:'#0b4da2'},
+      label:{show:true,fontSize:10,color:'#5a6b7f'}}]}]
+});
+</script>
+</body>
+</html>
